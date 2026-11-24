@@ -37,3 +37,13 @@ button {
     border-radius: 10px;
     margin: auto;
 }
+
+.extraInfo {
+    background-color: lightyellow;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.details {
+    margin-top: 10px;
+}
