@@ -48,62 +48,100 @@ function moreSteps(data) {
 
     countryContainer.innerHTML = "";
 
-    for (var a = 0; a < data.length; a++) {
+    var country = data[0];
 
-        var newDiv = document.createElement("div");
+    var newDiv = document.createElement("div");
 
-        newDiv.classList.add("format");
+    newDiv.classList.add("format");
 
-        newDiv.innerHTML =
+    newDiv.innerHTML =
 
-        "<h2>" + data[a].name + "</h2>" +
+    "<h2>" + country.name + "</h2>" +
 
-        "<img src='" + data[a].flag + "'>" +
+    "<img src='" + country.flag + "'>" +
 
-        "<p><b>Capital:</b> " +
-        data[a].capital + "</p>" +
+    "<p><b>Capital:</b> " +
+    country.capital + "</p>" +
 
-        "<p><b>Region:</b> " +
-        data[a].subregion || "Not Available"+ "</p>" +
+    "<p><b>Currency:</b> " +
+    country.currency + "</p>" +
 
-        "<p><b>Currency:</b> " +
-        data[a].currency + "</p>";
+    "<p><b>Region:</b> <span id='region'>Loading...</span></p>" +
 
-        countryContainer.appendChild(newDiv);
+    "<p><b>Population:</b> <span id='population'>Loading...</span></p>" +
 
-    }
+    "<p><b>Area:</b> <span id='area'>Loading...</span></p>";
 
-}
-function getExtraData(countryName, card) {
+    countryContainer.appendChild(newDiv);
 
-    var web = "https://restcountries.com/v3.1/name/"
-    + encodeURIComponent(countryName);
+    var code = country.iso2;
 
-    fetch(web)
+    var regionURL =
+    "https://api.worldbank.org/v2/country/" +
+    code + "?format=json";
 
-    .then(response => response.json())
+    var populationURL =
+    "https://api.worldbank.org/v2/country/" +
+    code + "/indicator/SP.POP.TOTL?format=json&per_page=100";
 
-    .then(data => {
+    var areaURL =
+    "https://api.worldbank.org/v2/country/" +
+    code + "/indicator/AG.LND.TOTL.K2?format=json&per_page=100";
 
-        var country = data[0];
+    Promise.all([
+        fetch(regionURL).then(response => response.json()),
+        fetch(populationURL).then(response => response.json()),
+        fetch(areaURL).then(response => response.json())
+    ])
 
-        var extra = document.createElement("div");
+    .then(results => {
 
-        extra.innerHTML =
+        var regionData = results[0];
+        var populationData = results[1];
+        var areaData = results[2];
 
-        "<p><b>Population:</b> " +
-        country.population.toLocaleString() + "</p>" +
+        if (regionData[1] && regionData[1][0]) {
 
-        "<p><b>Area:</b> " +
-        country.area.toLocaleString() + " km²</p>";
+            document.getElementById("region").innerText =
+            regionData[1][0].region.value;
 
-        card.appendChild(extra);
+        }
+
+        if (populationData[1]) {
+
+            var population = populationData[1].find(
+                item => item.value !== null
+            );
+
+            if (population) {
+
+                document.getElementById("population").innerText =
+                population.value.toLocaleString();
+
+            }
+
+        }
+
+        if (areaData[1]) {
+
+            var area = areaData[1].find(
+                item => item.value !== null
+            );
+
+            if (area) {
+
+                document.getElementById("area").innerText =
+                area.value.toLocaleString() + " km²";
+
+            }
+
+        }
 
     })
 
     .catch(error => {
 
-        console.log("Additional country data unavailable");
+        console.log("Extra country data error:", error);
 
     });
 
