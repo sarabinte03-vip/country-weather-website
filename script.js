@@ -12,3 +12,26 @@ function searchCountry() {
     .then(data => moreSteps(data));
 
 }
+
+function moreSteps(data) {
+
+    var countryContainer =
+    document.getElementById("showCountries");
+
+    countryContainer.innerHTML = "";
+
+    for (var a = 0; a < data.length; a++) {
+
+        var newDiv = document.createElement("div");
+
+        newDiv.classList.add("format");
+
+        newDiv.innerHTML =
+        "<b>Country Name: </b>" +
+        data[a].name.common;
+
+        countryContainer.appendChild(newDiv);
+
+    }
+
+}
