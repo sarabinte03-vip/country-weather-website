@@ -1,0 +1,39 @@
+
+body {
+    background-color: lightyellow;
+    text-align: center;
+    font-family: Arial;
+}
+
+h1 {
+    color: brown;
+}
+
+input {
+    padding: 10px;
+}
+
+button {
+    padding: 10px;
+    background-color: brown;
+    color: white;
+}
+
+#showCountries {
+    width: 80%;
+    margin: auto;
+}
+
+.format {
+    border: 2px solid lightcoral;
+    margin: 15px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.format img {
+    width: 250px;
+    border-radius: 10px;
+    margin: auto;
+}
