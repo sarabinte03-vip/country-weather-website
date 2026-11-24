@@ -20,7 +20,7 @@ function moreSteps(data) {
 
     countryContainer.innerHTML = "";
 
-    for (var a = 0; a < data.length; a++) {
+    for (var a = 0; a < 5 && a < data.length; a++) {
 
         var newDiv = document.createElement("div");
 
