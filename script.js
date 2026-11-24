@@ -25,12 +25,18 @@ function moreSteps(data) {
         var newDiv = document.createElement("div");
 
         newDiv.classList.add("format");
-
+        
+        
         newDiv.innerHTML =
-        "<b>Country Name: </b>" +
-        data[a].name.common;
 
-        countryContainer.appendChild(newDiv);
+    "<div><b>Country Name: </b>" +
+    data[a].name.common +
+    "</div>" +
+
+    "<div><img src='" +
+    data[a].flags.png + "'></div>";
+    
+    countryContainer.appendChild(newDiv);
 
     }
 
