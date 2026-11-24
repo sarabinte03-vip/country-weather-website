@@ -1,23 +1,78 @@
+
+<!DOCTYPE html>
 <html lang="en">
-<link rel="stylesheet" href="style.css">
+
 <head>
-    <title>Country Search</title>
+
+    <title>Country Search Website</title>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
-    <h1>Country Search Website</h1>
-     <input type="text"
-    id="countryName"
-    placeholder="Enter Country Name">
+    <header>
 
-    <button onclick="searchCountry()">Search Country</button>
+        <h1>World Explorer</h1>
 
-    <br><br>
+        <p>Explore Countries and Weather Information</p>
+
+    </header>
+
+
+    <nav>
+
+        <a href="#">Home</a>
+
+        <a href="#showCountries">Countries</a>
+
+        <a href="#footer">About</a>
+
+    </nav>
+
+
+    <div class="search">
+
+        <h2>Search Your Country</h2>
+
+        <input type="text"
+        id="countryName"
+        placeholder="Enter Country Name">
+
+        <button onclick="searchCountry()">Search</button>
+
+    </div>
+
+
+    <h2 class="heading">Country Information</h2>
+
 
     <div id="showCountries">
 
     </div>
+
+
+    <footer id="footer">
+
+        <h3>World Explorer</h3>
+
+        <p>Explore the world with country and weather information.</p>
+
+        <p>Country API: REST Countries</p>
+
+        <p>Weather API: Open-Meteo</p>
+
+        <p>© 2026 World Explorer</p>
+
+    </footer>
+
+
     <script src="script.js"></script>
 
 </body>
