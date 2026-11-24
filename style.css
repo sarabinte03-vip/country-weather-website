@@ -47,3 +47,10 @@ button {
 .details {
     margin-top: 10px;
 }
+
+.weather {
+    background-color: lightblue;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 10px;
+}
